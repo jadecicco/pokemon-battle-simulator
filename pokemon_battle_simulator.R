@@ -21,7 +21,7 @@ gen1_pokemon[138,"Name"] <- "Mega Pinsir"
 gen1_pokemon[142,"Name"] <- "Mega Gyrados"
 gen1_pokemon[155,"Name"] <- "Mega Aerodactyl"
 gen1_pokemon[164,"Name"] <- "Mega Mewtwo X"
-gen1_pokemon[165,"Name"] <- "Mega Mewtwo Y" #you will not be allowed to play as these pokemon, they're for hard mode opponents 
+gen1_pokemon[165,"Name"] <- "Mega Mewtwo Y" 
 
 #creating strengths and weaknesses based on the pokemon games
 
@@ -98,7 +98,7 @@ for (i in 1:3){
     
     choice <- toupper(trimws(choice)) 
     
-    if (!(choice %in% toupper(gen1_pokemon$Name))){ #trimws will intentionally leave out Mega Evolutions when checking if in gen1
+    if (!(choice %in% toupper(gen1_pokemon$Name))){ 
       cat("That Pokémon is not in the Generation 1 list. Please try again.\n")
       
     } else if (choice %in% user_team){
@@ -209,7 +209,6 @@ execute_move <- function(move, attacker, defender, defender_hp, type_chart){
   }
   def_types <- c(def_type1,def_type2)
   
-  #Combining attack type charts for type 1 and type 2
   strong_types <- c(type_chart[[atk_type1]]$strong, type_chart[[atk_type2]]$strong)
   weak_types <- c(type_chart[[atk_type1]]$weak, type_chart[[atk_type2]]$weak)
   no_effect_types <- c(type_chart[[atk_type1]]$no_effect, type_chart[[atk_type2]]$no_effect)
@@ -241,25 +240,22 @@ get_next_alive_index <- function(hp_vector) { #helper function for switching pok
       return(i)
     }
   }
-  return(NULL) #all fainted
+  return(NULL) 
 }
 
 
 #Turn Loop
-while (any(user_hp > 0) && any(opponent_hp > 0)){ #while loop that continues until at least one team's data frame has 0 health 
+while (any(user_hp > 0) && any(opponent_hp > 0)){ 
   
-  #the current pokemon in fight sequence
   user_pokemon <- user_team_df[user_index,]
   opponent_pokemon <- opponent_team_df[opponent_index,]
   
-  #the current HP Values
   user_current_hp <- user_hp[user_index]
   opponent_current_hp <- opponent_hp[opponent_index]
   
   cat("\n------------------------------------------------\n")
   cat(paste0("Your ", user_pokemon$Name, " (HP: ", user_current_hp, ") vs Red's ", opponent_pokemon$Name, " (HP: ", opponent_current_hp, ")\n")) #will always update HP after each turn
   
-  #Move Selection
   user_move = ""
   while (!(user_move %in% c("1","2","3"))){
     cat("\nChoose your action:\n1. Attack\n2. Special Attack (uses type advantage)\n3. Switch Pokémon\n")
@@ -273,9 +269,8 @@ while (any(user_hp > 0) && any(opponent_hp > 0)){ #while loop that continues unt
   
   opponent_move <- sample(c("1", "2"), 1, prob = c(0.6, 0.4))
   
-  user_first <- user_pokemon$Speed >= opponent_pokemon$Speed #speed determines who attacks first
+  user_first <- user_pokemon$Speed >= opponent_pokemon$Speed 
   
-  #Move order when user has higher speed
   if (user_first) {
     opponent_current_hp <- execute_move(user_move, user_pokemon, opponent_pokemon, opponent_current_hp, type_chart)
     opponent_hp[opponent_index] <- opponent_current_hp  
@@ -305,10 +300,9 @@ while (any(user_hp > 0) && any(opponent_hp > 0)){ #while loop that continues unt
       next
     }
     
-    #Move order when opponent has higher speed
   } else {
     user_current_hp <- execute_move(opponent_move, opponent_pokemon, user_pokemon, user_current_hp, type_chart)
-    user_hp[user_index] <- user_current_hp #updates data frame's health column
+    user_hp[user_index] <- user_current_hp
     
     if (user_current_hp == 0) {
       cat(paste0("Your ", user_pokemon$Name, " could not survive Red's attack :(\n"))
